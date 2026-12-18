@@ -274,9 +274,18 @@ function joinSourceAndFile(rawSource, rawFile) {
   return `${normSource.replace(/\/+$/, '')}/${cleanFile}`;
 }
 
+function normalizeWorkspacePath(workspaceDir) {
+  const raw = toPosix(workspaceDir || '').trim();
+  if (!raw) return '';
+  if (raw.startsWith('/') || /^[a-zA-Z]:\//.test(raw)) {
+    return raw.replace(/\/+$/, '');
+  }
+  return toPosix(path.resolve(workspaceDir)).replace(/\/+$/, '');
+}
+
 function normalizeSourceFilePath(rawFilename, sources, workspaceDir) {
   let filename = toPosix(rawFilename).trim();
-  const normalizedWorkspace = toPosix(path.resolve(workspaceDir)).replace(/\/+$/, '');
+  const normalizedWorkspace = normalizeWorkspacePath(workspaceDir);
   const lowerWs = `${normalizedWorkspace.toLowerCase()}/`;
 
   // Combine relative filename with <source> entries when helpful (Coverlet, coverage.py, Istanbul/Vitest)

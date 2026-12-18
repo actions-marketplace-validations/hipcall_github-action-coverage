@@ -11,8 +11,12 @@ permissions:
 
 jobs:
   test:
-    name: Run Unit Tests
-    runs-on: ubuntu-latest
+    name: Run Unit Tests (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
 
     steps:
       - name: Checkout repository
