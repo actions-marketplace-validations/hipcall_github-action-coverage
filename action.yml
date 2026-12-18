@@ -1,5 +1,5 @@
 name: 'Hipcall Cobertura Coverage Table'
-description: 'Zero-dependency action that parses Cobertura XML reports (.NET, Python, Node.js/TS) and posts a sticky coverage table on Pull Requests.'
+description: 'Parse Cobertura XML reports (.NET, Python, Node.js/TS) and post sticky coverage tables on Pull Requests.'
 author: 'Hipcall'
 
 branding:
