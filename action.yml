@@ -1,0 +1,64 @@
+name: 'Hipcall Cobertura Coverage Table'
+description: 'Zero-dependency action that parses Cobertura XML reports (.NET, Python, Node.js/TS) and posts a sticky coverage table on Pull Requests.'
+author: 'Hipcall'
+
+branding:
+  icon: 'check-circle'
+  color: 'green'
+
+inputs:
+  cobertura-path:
+    description: 'Path or glob pattern to Cobertura XML file(s) (e.g. **/coverage.cobertura.xml, coverage.xml, coverage/cobertura-coverage.xml). Multiple patterns can be separated by newlines or commas.'
+    required: true
+  github-token:
+    description: 'GitHub token used to fetch PR changed files and create/update the sticky PR comment.'
+    required: false
+    default: ${{ github.token }}
+  min-coverage-green:
+    description: 'Minimum coverage percentage threshold for the green status icon.'
+    required: false
+    default: '80'
+  min-coverage-yellow:
+    description: 'Minimum coverage percentage threshold for the yellow status icon.'
+    required: false
+    default: '60'
+  fail-under:
+    description: 'Optional minimum total line coverage percentage (0-100). If set and line coverage is below this value, the action fails after posting the report.'
+    required: false
+    default: ''
+  file-extensions:
+    description: 'Optional comma or newline separated list of source file extensions to include in Changed Files (e.g. .cs or .py or .ts,.tsx,.js). When omitted, extensions are auto-detected from the coverage report.'
+    required: false
+    default: ''
+  title:
+    description: 'Heading title displayed at the top of the Markdown coverage report.'
+    required: false
+    default: '📊 Code Coverage Report'
+  comment-id:
+    description: 'Unique identifier embedded in the hidden HTML marker for sticky comments. Set different IDs when posting multiple coverage reports on the same PR.'
+    required: false
+    default: 'hipcall-coverage-report'
+  collapse-all-files:
+    description: 'Wrap the All Files Coverage table in a collapsible <details> block (true/false).'
+    required: false
+    default: 'true'
+
+outputs:
+  line-coverage:
+    description: 'Total line coverage percentage (0-100, two decimals).'
+  branch-coverage:
+    description: 'Total branch coverage percentage (0-100, two decimals) or N/A.'
+  lines-covered:
+    description: 'Total number of covered lines.'
+  lines-valid:
+    description: 'Total number of valid/instrumented lines.'
+  branches-covered:
+    description: 'Total number of covered branches.'
+  branches-valid:
+    description: 'Total number of valid/instrumented branches.'
+  status:
+    description: 'Overall status level based on line coverage thresholds (green, yellow, or red).'
+
+runs:
+  using: 'node20'
+  main: 'index.js'

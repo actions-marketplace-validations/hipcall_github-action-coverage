@@ -1,0 +1,29 @@
+{
+  "name": "github-action-coverage",
+  "version": "1.0.0",
+  "description": "Zero-dependency GitHub Action that parses Cobertura XML coverage reports (.NET, Python, Node.js/TS) and posts a sticky Markdown coverage table on Pull Requests.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hipcall/github-action-coverage.git"
+  },
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test index.test.js"
+  },
+  "keywords": [
+    "github-action",
+    "cobertura",
+    "code-coverage",
+    "dotnet",
+    "python",
+    "nodejs",
+    "pull-request",
+    "hipcall"
+  ],
+  "author": "Hipcall",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {}
+}
